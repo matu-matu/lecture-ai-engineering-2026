@@ -5,17 +5,53 @@
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
 - STEP 3 の plan の最後の行：
+　Releasing state lock. This may take a few moments...
+
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
-
-```text
-
-```
+　# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
 
 - STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+　　一度コードスペースを閉じて再実行しました。もうわかりません。
+　　Error: stat day7.tfplan: no such file or directory
 
+- STEP 4 の `cloudfront_distribution_id`：
+　一度コードスペースを閉じて再実行しました。もうわかりません。
+　
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+　curl: option : blank argument where content is expected
+
+- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+　aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
 ```text
 
 ```
@@ -26,11 +62,27 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎
+
 - やったこと：
+　初回デプロイ
+
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+　URL・認証→確認
+　質問と回答→確認
+　ログ→2026-12-02T08:58:03.713Z Processing message: こんにちは
+　　　　2026-12-02T08:58:04.475Z Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！今日はどんなことをお手伝いできるでしょうか？質問があれば、何でもどうぞ
+　月額試算→時間単価：$0.43/時間　
+　　　　　月額基本料金：$7.25
+　　　　　合計例：月40時間使用した場合 → $89.7
+　　　　　※AWSのサイトで質問chatbotに「AWSワークスペースの従量課金の料金目安が知りたい」と質問をして出力されたものを参考
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
+　chatbotのみの利用だが、作成すれば色々なことができることがわかった。ただ、Lambda/Event Functions/simplechat-chatでモニタリングを探すのに、こんなに深い階層までもぐらないと見つけられないのは非常に使いずらいとは思った。使いなれれば別なのでしょうが、たくさんありすぎて探し物が見つからないです。
+　演習のとおり、S3でオブジェクト、cognitoのユーザープール、lambdaを探して演習で確認されていた場所を確かめました。
+
 - 気づき・疑問：
+　　いつも一気に演習から宿題まで行っていたが、今回途中で席を外し、数十分後に戻るとコードスペースがクローズしていた。改めて初めて見るとコードが全て消えており、途中で席を外してはダメだったことに気づいた。
 
 ### 実装 の記録
 
